@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaTech Solutions | Consultoría IT Profesional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Lora', 'serif'],
+                    },
+                    colors: {
+                        wp: {
+                            blue: '#007cba',
+                            dark: '#1d2327',
+                            light: '#f0f0f1',
+                            border: '#dcdcde'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .wp-block-container {
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+        .wp-header-shadow {
+            box-shadow: 0 2px 4px rgba(0,0,0,.05);
+        }
+        .wp-card {
+            border: 1px solid #dcdcde;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        .dark .wp-card {
+            border-color: #3c434a;
+        }
+        .wp-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-color: #007cba;
+        }
+        .wp-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+        .featured-image-container {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        #appointment-modal {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-wp-light dark:bg-wp-dark text-slate-900 dark:text-slate-100 font-sans antialiased transition-colors duration-300">
+
+    <!-- Appointment Modal -->
+    <div id="appointment-modal" class="fixed inset-0 z-[100] flex items-center justify-center invisible opacity-0 p-4">
+        <div id="modal-backdrop" class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+        
+        <div class="relative bg-white dark:bg-[#2c3338] w-full max-w-lg rounded-lg shadow-2xl border border-wp-border dark:border-slate-700 transform transition-transform duration-300 scale-95 translate-y-4" id="modal-content">
+            <div class="p-6 border-b border-wp-border dark:border-slate-700 flex justify-between items-center">
+                <h3 class="font-serif text-2xl font-bold dark:text-white">Agendar Cita</h3>
+                <button id="close-modal" class="text-slate-400 hover:text-wp-blue transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l18 18"></path></svg>
+                </button>
+            </div>
+            
+            <form id="appointment-form" class="p-8 space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold mb-1 text-slate-600 dark:text-slate-300">Nombre Completo</label>
+                    <input type="text" required class="w-full p-3 rounded border border-wp-border dark:border-slate-600 dark:bg-slate-700 focus:ring-2 focus:ring-wp-blue outline-none transition-all">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1 text-slate-600 dark:text-slate-300">Correo Electrónico</label>
+                        <input type="email" required class="w-full p-3 rounded border border-wp-border dark:border-slate-600 dark:bg-slate-700 focus:ring-2 focus:ring-wp-blue outline-none transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1 text-slate-600 dark:text-slate-300">Teléfono</label>
+                        <input type="tel" class="w-full p-3 rounded border border-wp-border dark:border-slate-600 dark:bg-slate-700 focus:ring-2 focus:ring-wp-blue outline-none transition-all">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1 text-slate-600 dark:text-slate-300">Servicio de Interés</label>
+                    <select class="w-full p-3 rounded border border-wp-border dark:border-slate-600 dark:bg-slate-700 focus:ring-2 focus:ring-wp-blue outline-none transition-all">
+                        <option>Desarrollo Web</option>
+                        <option>Ciberseguridad</option>
+                        <option>Cloud Computing</option>
+                        <option>Consultoría General</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full wp-button bg-wp-blue text-white hover:bg-[#006ba1] py-4 text-lg">Confirmar Solicitud</button>
+            </form>
+
+            <div id="form-success" class="hidden p-12 text-center animate-pulse">
+                <div class="w-16 h-16 bg-green-100 dark:bg-green-900/30 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                </div>
+                <h4 class="text-xl font-bold mb-2">¡Solicitud Enviada!</h4>
+                <p class="text-slate-500">Un consultor se pondrá en contacto pronto.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="fixed w-full z-50 bg-white dark:bg-[#2c3338] wp-header-shadow border-b border-wp-border dark:border-slate-700">
+        <div class="wp-block-container py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 bg-wp-blue rounded flex items-center justify-center text-white shadow-inner">
+                    <span class="text-xl font-bold">N</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-lg font-bold leading-none dark:text-white text-wp-blue">NovaTech Solutions</span>
+                    <span class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold text-wrap">Innovación Digital</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center space-x-8">
+                <ul class="flex space-x-6 text-[14px] font-medium text-slate-700 dark:text-slate-300">
+                    <li><a href="#inicio" class="hover:text-wp-blue transition-colors">Inicio</a></li>
+                    <li><a href="#empresa" class="hover:text-wp-blue transition-colors">Empresa</a></li>
+                    <li><a href="#servicios" class="hover:text-wp-blue transition-colors">Servicios</a></li>
+                </ul>
+                <button id="theme-toggle" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-md">
+                    <span id="theme-toggle-dark-icon" class="hidden text-sm">🌙</span>
+                    <span id="theme-toggle-light-icon" class="text-sm">☀️</span>
+                </button>
+                <button onclick="openModal()" class="wp-button bg-wp-blue text-white hover:bg-[#006ba1]">Solicitar Auditoría</button>
+            </nav>
+
+            <button id="menu-btn" class="md:hidden text-slate-700 dark:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-[#2c3338] border-t border-wp-border dark:border-slate-700 p-4 space-y-4 shadow-lg">
+            <a href="#inicio" class="block font-semibold py-2 border-b border-slate-100 dark:border-slate-700 text-slate-900 dark:text-white">Inicio</a>
+            <button onclick="openModal()" class="block font-semibold py-2 text-wp-blue">Agendar Cita</button>
+        </div>
+    </header>
+
+    <main class="pt-24">
+        
+        <!-- Hero Section -->
+        <section id="inicio" class="bg-white dark:bg-[#1d2327] py-20 md:py-32 border-b border-wp-border dark:border-slate-800">
+            <div class="wp-block-container grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <h1 class="font-serif text-4xl md:text-6xl font-bold text-slate-900 dark:text-white mb-6 leading-tight">
+                        Soluciones IT que impulsan su negocio hacia el <span class="text-wp-blue">futuro.</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
+                        Líderes en desarrollo de software corporativo, automatización de procesos y seguridad de la información.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="openModal()" class="wp-button bg-wp-blue text-white hover:bg-[#006ba1] px-8">Empezar Ahora</button>
+                        <a href="#servicios" class="wp-button bg-transparent border-2 border-wp-blue text-wp-blue hover:bg-wp-blue hover:text-white px-8">Servicios</a>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2">
+                    <div class="featured-image-container">
+                        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=1000" alt="[Personas trabajando en computadoras en una oficina moderna]" class="w-full h-auto object-cover aspect-video grayscale-[15%] hover:grayscale-0 transition-all duration-700">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <div class="bg-wp-blue py-10">
+            <div class="wp-block-container grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
+                <div><div class="text-3xl font-bold">10+</div><div class="text-[10px] uppercase tracking-widest opacity-80 font-semibold">Años de Exp.</div></div>
+                <div><div class="text-3xl font-bold">250+</div><div class="text-[10px] uppercase tracking-widest opacity-80 font-semibold">Proyectos</div></div>
+                <div><div class="text-3xl font-bold">50+</div><div class="text-[10px] uppercase tracking-widest opacity-80 font-semibold">Expertos</div></div>
+                <div><div class="text-3xl font-bold">24/7</div><div class="text-[10px] uppercase tracking-widest opacity-80 font-semibold">Soporte</div></div>
+            </div>
+        </div>
+
+        <!-- Nuestra Empresa -->
+        <section id="empresa" class="py-24 bg-white dark:bg-[#1d2327] border-b border-wp-border dark:border-slate-800">
+            <div class="wp-block-container grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800" alt="[Sala de reuniones moderna con diseño minimalista]" class="rounded-lg shadow-lg aspect-square object-cover">
+                </div>
+                <div>
+                    <h2 class="font-serif text-3xl font-bold mb-6 dark:text-white italic">Excelencia en cada línea de código.</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
+                        Fundada para cerrar la brecha entre los negocios tradicionales y el ecosistema digital, NovaTech Solutions es referente en consultoría tecnológica.
+                    </p>
+                    <button onclick="openModal()" class="text-wp-blue font-bold flex items-center space-x-2 group">
+                        <span>Conozca más sobre nosotros</span>
+                        <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Servicios -->
+        <section id="servicios" class="py-24 bg-wp-light dark:bg-wp-dark">
+            <div class="wp-block-container">
+                <div class="max-w-2xl mb-16">
+                    <h2 class="font-serif text-3xl font-bold mb-4 dark:text-white text-wrap">Servicios Especializados</h2>
+                    <div class="w-12 h-1 bg-wp-blue mb-6"></div>
+                    <p class="text-slate-600 dark:text-slate-400">Ofrecemos un portafolio diseñado para la empresa moderna.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white dark:bg-[#2c3338] wp-card rounded shadow-sm flex flex-col group cursor-pointer" onclick="openModal()">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=500" alt="[Pantalla mostrando código de programación]" class="w-full h-48 object-cover opacity-90 group-hover:opacity-100 transition-opacity">
+                        <div class="p-8">
+                            <h3 class="font-bold text-xl mb-4 dark:text-white">Desarrollo a Medida</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Software escalable utilizando las últimas tecnologías.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-[#2c3338] wp-card rounded shadow-sm flex flex-col group cursor-pointer" onclick="openModal()">
+                        <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=500" alt="[Representación abstracta de seguridad digital y ciberseguridad]" class="w-full h-48 object-cover opacity-90 group-hover:opacity-100 transition-opacity">
+                        <div class="p-8">
+                            <h3 class="font-bold text-xl mb-4 dark:text-white">Ciberseguridad</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Protegemos sus activos con protocolos de seguridad avanzada.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-[#2c3338] wp-card rounded shadow-sm flex flex-col group cursor-pointer" onclick="openModal()">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=500" alt="" class="w-full h-48 object-cover opacity-90 group-hover:opacity-100 transition-opacity">
+                        <div class="p-8">
+                            <h3 class="font-bold text-xl mb-4 dark:text-white">Soluciones Cloud</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Migración y gestión en la nube para alta disponibilidad.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="py-24 relative overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=80&w=1500" alt="[Fondo abstracto de tecnología y redes]" class="w-full h-full object-cover opacity-5 dark:opacity-10">
+            </div>
+            <div class="wp-block-container relative z-10 bg-white dark:bg-slate-800 p-12 rounded-lg border border-wp-border dark:border-slate-700 flex flex-col md:flex-row items-center justify-between shadow-2xl">
+                <div class="mb-8 md:mb-0">
+                    <h2 class="text-2xl font-bold dark:text-white mb-2 italic font-serif">¿Listo para dar el siguiente paso?</h2>
+                    <p class="text-slate-500 dark:text-slate-400">Contáctenos hoy y optimice su infraestructura.</p>
+                </div>
+                <button onclick="openModal()" class="wp-button bg-wp-blue text-white hover:bg-[#006ba1] shadow-md">Agendar Cita Ahora</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="contacto" class="bg-wp-dark text-white pt-20 pb-10 border-t border-slate-700">
+        <div class="wp-block-container grid md:grid-cols-3 gap-12 mb-16">
+            <div>
+                <h4 class="font-bold text-lg mb-6">NovaTech Solutions</h4>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">Más de una década transformando negocios a través de la ingeniería.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-6 text-wp-blue">Soporte</h4>
+                <ul class="space-y-3 text-sm text-slate-400">
+                    <li><a href="#" class="hover:text-wp-blue">Privacidad</a></li>
+                    <li><a href="#" class="hover:text-wp-blue">Términos</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-6">Contacto</h4>
+                <ul class="space-y-4 text-sm text-slate-400">
+                    <li class="flex items-center space-x-3"><span>📍</span><span>Ciudad Empresarial.</span></li>
+                    <li class="flex items-center space-x-3"><span>📞</span><span>+57 315 273 8241</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="wp-block-container border-t border-slate-700 pt-8 text-center text-xs text-slate-500 uppercase tracking-widest">
+            © 2024 NovaTech. Diseñado por Andrés Montalvo.
+        </div>
+    </footer>
+
+    <script>
+        const modal = document.getElementById('appointment-modal');
+        const modalContent = document.getElementById('modal-content');
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const closeBtn = document.getElementById('close-modal');
+        const form = document.getElementById('appointment-form');
+        const successMsg = document.getElementById('form-success');
+
+        function openModal() {
+            modal.classList.remove('invisible', 'opacity-0');
+            modalContent.classList.remove('scale-95', 'translate-y-4');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.add('scale-95', 'translate-y-4');
+            setTimeout(() => {
+                modal.classList.add('invisible');
+                form.classList.remove('hidden');
+                successMsg.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        modalBackdrop.onclick = closeModal;
+        closeBtn.onclick = closeModal;
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+        form.onsubmit = (e) => {
+            e.preventDefault();
+            form.classList.add('hidden');
+            successMsg.classList.remove('hidden');
+            setTimeout(closeModal, 3000);
+        };
+
+        const btn = document.getElementById('menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.onclick = () => menu.classList.toggle('hidden');
+
+        const themeBtn = document.getElementById('theme-toggle');
+        const darkIcon = document.getElementById('theme-toggle-dark-icon');
+        const lightIcon = document.getElementById('theme-toggle-light-icon');
+
+        function updateIcons() {
+            if (document.documentElement.classList.contains('dark')) {
+                darkIcon.classList.remove('hidden');
+                lightIcon.classList.add('hidden');
+            } else {
+                darkIcon.classList.add('hidden');
+                lightIcon.classList.remove('hidden');
+            }
+        }
+
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+        updateIcons();
+
+        themeBtn.onclick = () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            updateIcons();
+        };
+    </script>
+</body>
+</html>
